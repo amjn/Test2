@@ -6,7 +6,7 @@
 			"sources": [
 				{
 					"linkedService": {
-						"referenceName": "amjaDummyWarehouseLS",
+						"referenceName": "amjaadls03_SAMI",
 						"type": "LinkedServiceReference"
 					},
 					"name": "source1"
@@ -15,43 +15,38 @@
 			"sinks": [
 				{
 					"linkedService": {
-						"referenceName": "amjaDummyWarehouseLS",
+						"referenceName": "amjaadls03_SAMI",
 						"type": "LinkedServiceReference"
 					},
 					"name": "sink1"
 				}
 			],
-			"transformations": [
-				{
-					"name": "select1"
-				}
-			],
+			"transformations": [],
 			"scriptLines": [
-				"source(allowSchemaDrift: true,",
+				"source(useSchema: false,",
+				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     format: 'table',",
-				"     store: 'fabricdw',",
-				"     schemaName: 'dbo',",
-				"     tableName: 'Date',",
-				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     staged: false) ~> source1",
-				"source1 select(skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> select1",
-				"select1 sink(allowSchemaDrift: true,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'delimited',",
+				"     fileSystem: 'ajay',",
+				"     fileName: 'emp.csv',",
+				"     columnDelimiter: ',',",
+				"     escapeChar: '\\\\',",
+				"     quoteChar: '\\\"',",
+				"     columnNamesAsHeader: false) ~> source1",
+				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     format: 'table',",
-				"     store: 'fabricdw',",
-				"     schemaName: 'dbo',",
-				"     tableName: 'Date',",
-				"     insertable: true,",
-				"     updateable: false,",
-				"     deletable: false,",
-				"     upsertable: false,",
-				"     allowCopyCommand: true,",
-				"     staged: true,",
+				"     format: 'delimited',",
+				"     fileSystem: 'abcd',",
+				"     columnDelimiter: ',',",
+				"     escapeChar: '\\\\',",
+				"     quoteChar: '\\\"',",
+				"     columnNamesAsHeader: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     skipDuplicateMapOutputs: true) ~> sink1"
 			]
 		}
 	}
