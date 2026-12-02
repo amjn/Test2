@@ -1,0 +1,10 @@
+{
+	"name": "amjaadls03_SAMI",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://amjaadls3.dfs.core.windows.net/"
+		}
+	}
+}
