@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "amja-adf-git-01"
+		},
+		"amjaDummyWarehouseLS_servicePrincipalCredential": {
+			"value": ""
+		},
+		"amjaDummyWarehouseLS_properties_typeProperties_endpoint": {
+			"value": "x6eps4xrq2xudenlfv6naeo3i4-3kfcb3j73bdujcsksf2xcsa2d4.msit-datawarehouse.fabric.microsoft.com"
+		},
+		"amjaDummyWarehouseLS_properties_typeProperties_tenant": {
+			"value": "72f988bf-86f1-41af-91ab-2d7cd011db47"
+		},
+		"amjaDummyWarehouseLS_properties_typeProperties_servicePrincipalId": {
+			"value": "aaaaaaaaaaaaaaaaaa"
+		},
+		"amjaadls03_SAMI_properties_typeProperties_url": {
+			"value": "https://amjaadls3.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

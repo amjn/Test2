@@ -1,0 +1,77 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "amja-adf-git-01"
+		},
+		"amjaDummyWarehouseLS_servicePrincipalCredential": {
+			"type": "secureString",
+			"metadata": "Secure string for 'servicePrincipalCredential' of 'amjaDummyWarehouseLS'"
+		},
+		"amjaDummyWarehouseLS_properties_typeProperties_endpoint": {
+			"type": "string",
+			"defaultValue": "x6eps4xrq2xudenlfv6naeo3i4-3kfcb3j73bdujcsksf2xcsa2d4.msit-datawarehouse.fabric.microsoft.com"
+		},
+		"amjaDummyWarehouseLS_properties_typeProperties_tenant": {
+			"type": "string",
+			"defaultValue": "72f988bf-86f1-41af-91ab-2d7cd011db47"
+		},
+		"amjaDummyWarehouseLS_properties_typeProperties_servicePrincipalId": {
+			"type": "string",
+			"defaultValue": "aaaaaaaaaaaaaaaaaa"
+		},
+		"amjaadls03_SAMI_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://amjaadls3.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "amja-adf-git-01_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"amjaDummyWarehouseLS_servicePrincipalCredential": {
+						"value": "[parameters('amjaDummyWarehouseLS_servicePrincipalCredential')]"
+					},
+					"amjaDummyWarehouseLS_properties_typeProperties_endpoint": {
+						"value": "[parameters('amjaDummyWarehouseLS_properties_typeProperties_endpoint')]"
+					},
+					"amjaDummyWarehouseLS_properties_typeProperties_tenant": {
+						"value": "[parameters('amjaDummyWarehouseLS_properties_typeProperties_tenant')]"
+					},
+					"amjaDummyWarehouseLS_properties_typeProperties_servicePrincipalId": {
+						"value": "[parameters('amjaDummyWarehouseLS_properties_typeProperties_servicePrincipalId')]"
+					},
+					"amjaadls03_SAMI_properties_typeProperties_url": {
+						"value": "[parameters('amjaadls03_SAMI_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
